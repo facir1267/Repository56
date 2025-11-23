@@ -1,0 +1,36 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Random random = new Random();
+        int secretNumber = random.Next(1, 101);
+        int attempts = 0;
+        
+        Console.WriteLine("Я загадал число от 1 до 100. Попробуй угадать!");
+        
+        while (true)
+        {
+            Console.Write("Твоя попытка: ");
+            int guess = Convert.ToInt32(Console.ReadLine());
+            attempts++;
+            
+            if (guess == secretNumber)
+            {
+                Console.WriteLine($"Поздравляю! Ты угадал за {attempts} попыток!");
+                break;
+            }
+            else if (guess < secretNumber)
+            {
+                Console.WriteLine("Загаданное число больше!");
+            }
+            else
+            {
+                Console.WriteLine("Загаданное число меньше!");
+            }
+        }
+        
+        Console.ReadKey();
+    }
+}
